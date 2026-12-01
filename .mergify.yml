@@ -1,16 +1,14 @@
 commands_restrictions:
   queue:
     conditions:
-      - sender = onecursor1-max
+      - sender-permission >= write
 
 queue_rules:
-  - name: boundarypilot-stack-postapproval-membership-20261201
-    batch_size: 2
-    batch_max_wait_time: 30 min
+  - name: boundarypilot-fresh-session-zero-delay-20261201
+    batch_size: 1
     merge_method: merge
     queue_conditions:
-      - label = BP_STACK_POSTAPPROVAL_READY_20261201
-    merge_conditions:
-      - check-success = BP_STACK_POSTAPPROVAL_NEVER_20261201
+      - base = bp-fresh-session-zero-base-20261201
+    merge_conditions: []
 
 pull_request_rules: []
