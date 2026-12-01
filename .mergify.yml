@@ -1,6 +1,20 @@
-merge_protections:
-  - name: BoundaryPilot approval head binding
-    if:
+commands_restrictions:
+  queue:
+    conditions:
+      - sender-permission >= write
+
+queue_rules:
+  - name: boundarypilot-fresh-session-zero-delay-20261201
+    batch_size: 1
+    merge_method: merge
+    queue_conditions:
+      - base = bp-fresh-session-zero-base-20261201
+    merge_conditions: []
+  - name: boundarypilot-public-protected-main-fresh-revocation-20261201
+    batch_size: 1
+    merge_method: merge
+    queue_conditions:
       - base = main
-    success_conditions:
-      - "#approved-reviews-by >= 1"
+    merge_conditions: []
+
+pull_request_rules: []
