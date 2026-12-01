@@ -10,5 +10,11 @@ queue_rules:
     queue_conditions:
       - base = bp-fresh-session-zero-base-20261201
     merge_conditions: []
+  - name: boundarypilot-public-protected-main-fresh-revocation-20261201
+    batch_size: 1
+    merge_method: merge
+    queue_conditions:
+      - base = main
+    merge_conditions: []
 
 pull_request_rules: []
