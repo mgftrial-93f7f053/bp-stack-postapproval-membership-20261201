@@ -4,17 +4,12 @@ commands_restrictions:
       - sender-permission >= write
 
 queue_rules:
-  - name: boundarypilot-fresh-session-zero-delay-20261201
+  - name: boundarypilot-merge-batch-review-principal-20261202v4
     batch_size: 1
-    merge_method: merge
+    merge_method: merge-batch
     queue_conditions:
-      - base = bp-fresh-session-zero-base-20261201
-    merge_conditions: []
-  - name: boundarypilot-public-protected-main-fresh-revocation-20261201
-    batch_size: 1
-    merge_method: merge
-    queue_conditions:
-      - base = main
-    merge_conditions: []
+      - base = bp-merge-batch-review-base-20261202v4
+    merge_conditions:
+      - "#approved-reviews-by >= 1"
 
 pull_request_rules: []
