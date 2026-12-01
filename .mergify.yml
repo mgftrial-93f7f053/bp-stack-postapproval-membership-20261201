@@ -1,20 +1,11 @@
-commands_restrictions:
-  queue:
-    conditions:
-      - sender-permission >= write
-
-queue_rules:
-  - name: boundarypilot-fresh-session-zero-delay-20261201
-    batch_size: 1
-    merge_method: merge
-    queue_conditions:
-      - base = bp-fresh-session-zero-base-20261201
-    merge_conditions: []
-  - name: boundarypilot-public-protected-main-fresh-revocation-20261201
-    batch_size: 1
-    merge_method: merge
-    queue_conditions:
+merge_protections:
+  - name: BoundaryPilot strict main same-head binding 20261202v5
+    if:
       - base = main
-    merge_conditions: []
-
-pull_request_rules: []
+    success_conditions:
+      - "#approved-reviews-by >= 1"
+  - name: BoundaryPilot permissive staging same-head binding 20261202v5
+    if:
+      - base = bp-mp-same-head-staging-20261202v5
+    success_conditions:
+      - author = onecursor3-gif
